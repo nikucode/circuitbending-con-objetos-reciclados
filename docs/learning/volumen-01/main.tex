@@ -14,6 +14,9 @@
 \end{caja}
 Borrador de trabajo --- no es una edición publicada.
 \end{titlepage}
+\begin{caja}{mint}{Cómo usar este cuaderno}
+No necesitas conocimientos previos ni comprar componentes. Comienza con los ejemplos, intenta las preguntas antes de leer las soluciones y utiliza el laboratorio virtual. Si dispones de material físico, el montaje guiado es opcional. Una sesión puede dedicarse a un capítulo; no hay una velocidad obligatoria. Al terminar podrás interpretar un esquema resistivo sencillo, calcular sus magnitudes, explicar una respuesta RC y distinguir una observación sonora de una hipótesis sobre su causa.
+\end{caja}
 \tableofcontents
 \clearpage
 \capitulo{Abrir la caja negra}
@@ -31,6 +34,11 @@ La potencia eléctrica absorbida es $P=VI$ cuando la corriente entra por el term
 \begin{caja}{mint}{Ejemplo}
 Con 3 V y una resistencia de $1\,\mathrm{k\Omega}$, $I=3\,\mathrm{mA}$ y $P=9\,\mathrm{mW}$. Al abrir el circuito ideal, la corriente se anula, aunque la fuente conserva su diferencia de potencial.
 \end{caja}
+\subsection{Unidades sin miedo}
+El prefijo kilo multiplica por mil; mili divide por mil; micro divide por un millón; nano divide por mil millones. Por ejemplo, $2,2\,\mathrm{k\Omega}=2200\,\Omega$, $3\,\mathrm{mA}=0,003\,\mathrm{A}$ y $100\,\mathrm{nF}=0,1\,\mu\mathrm{F}$. Convierte a unidades SI antes de sustituir en una ecuación.
+\begin{caja}{sun}{Un procedimiento que podemos repetir}
+Identifica las magnitudes conocidas y la incógnita. Escribe la relación física, despeja simbólicamente, convierte unidades, sustituye y comprueba si el resultado tiene sentido. Con 3 V y 2,2 k$\Omega$, $I=3/2200$ A, aproximadamente 1,36 mA. Si aumentamos la resistencia a voltaje constante, esperamos menos corriente, no más.
+\end{caja}
 \capitulo{Aprender a leer circuitos}
 Un nodo reúne terminales unidos por conductores ideales. Una rama une dos nodos; una trayectoria cerrada forma un lazo. Los símbolos representan funciones, no posiciones físicas.
 \begin{center}
@@ -45,6 +53,12 @@ Un divisor sin carga conectada a su salida cumple $V_o=V_sR_2/(R_1+R_2)$. Una ca
 Con la alimentación desconectada, identifica qué orificios tienen continuidad con el multímetro. Los rieles pueden estar partidos. Dibuja una lista de nodos y conecta los terminales correspondientes a cada nodo. No confundas proximidad física con continuidad eléctrica.
 \end{caja}
 
+\subsection{Kirchhoff paso a paso}
+Imagina una fuente ideal de 3 V conectada a dos resistencias de 1 k$\Omega$ en paralelo. Cada rama tiene 3 V entre sus terminales; la ley de Ohm da $I_1=I_2=3$ mA. En el nodo donde se separan las ramas, la corriente entrante es $I_s=I_1+I_2=6$ mA. No desaparece corriente en el nodo.
+En serie, con las mismas resistencias, la corriente es $I=3/2000$ A. Recorriendo el lazo en el sentido de la corriente, la fuente representa una subida de 3 V y cada resistor una caída de 1,5 V: $3-1,5-1,5=0$. La referencia de potencial es una elección; no es necesario que exista una conexión física a tierra.
+\begin{caja}{sky}{Cruces y conexiones}
+Un punto de unión indica un nodo compartido. Un cruce sin unión generalmente representa conductores independientes; comprueba la convención del esquema. En una protoboard, dos orificios cercanos no necesariamente pertenecen al mismo nodo.
+\end{caja}
 \subsection{Tres nodos, un montaje}
 Consideremos un divisor con dos resistencias de 1 k$\Omega$ y una fuente de 3 V. Nombraremos A al positivo, B al punto intermedio y C al negativo de la fuente, que será nuestra referencia de 0 V.
 \begin{center}
@@ -140,6 +154,11 @@ Un circuito puede generar señales mediante osciladores, temporizadores o proces
 
 \capitulo{Observar, medir, intervenir}
 Registra alimentación nominal, estado físico, identificación de componentes y observaciones antes de plantear cambios. Mide voltaje en paralelo; mide resistencia o continuidad sin alimentación y considera caminos alternativos de la placa. Para corriente, el instrumento se inserta en serie con rango y terminal adecuados; nunca directamente entre polos de una pila.
+\subsection{Diagnóstico sin adivinar}
+Si un dispositivo no responde, no concluyas inmediatamente que su circuito integrado está dañado. Retira las pilas, inspecciona visualmente contactos y cables, comprueba la tensión de las pilas por separado y documenta lo que puedas identificar. No energices una placa deteriorada ni intentes puentear conexiones desconocidas.
+\begin{caja}{peach}{Una bitácora mínima}
+Fecha y dispositivo; condición inicial; pregunta; variable que se quiere estudiar; predicción; procedimiento seguro; observación o medición con unidades; posibles explicaciones; límites de la evidencia; siguiente pregunta. Si no hubo cambio, regístralo también.
+\end{caja}
 \capitulo{Nuestros juguetes}
 El README del proyecto [5] relata cambios de tono, volumen y distorsión en el piano Tucán Huanger cerca de un componente 104. No hay esquema completo ni mediciones suficientes para identificar la causa. El celular Clementoni emitió un pitido breve; el camión VTech no respondió y presentaba indicios de oxidación. Estos son relatos de exploración, no diagnósticos confirmados ni ensayos calibrados.
 \capitulo{Laboratorio y desafíos}
@@ -152,6 +171,16 @@ Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. 
 \end{enumerate}
 \begin{caja}{mint}{Soluciones comentadas}
 1. 5 mA y 25 mW. 2. $5/3$ V, aproximadamente 1,67 V. 3. 0,47 s. 4. 4,55 ms y 2,27 ms: duplicar la frecuencia reduce el período a la mitad.
+\end{caja}
+\subsection{Desafíos de transferencia}
+\begin{enumerate}
+\item Dos resistencias de 1 k$\Omega$ están en paralelo a 3 V. Calcula la resistencia equivalente y la corriente total.
+\item Un divisor de 3 V con resistencias iguales de 1 k$\Omega$ tiene una carga adicional de 1 k$\Omega$ en paralelo con la resistencia inferior. ¿Sigue siendo 1,5 V la salida?
+\item Un condensador de 100 nF se conecta en un modelo RC con 10 k$\Omega$. Calcula la constante de tiempo; ¿demuestra eso que el componente 104 del piano cumple esa función?
+\item Dos señales de 440 Hz poseen distinta forma de onda. ¿Es suficiente conocer su frecuencia para afirmar que suenan igual?
+\end{enumerate}
+\begin{caja}{mint}{Razonamiento y soluciones}
+1. $R_{\rm eq}=500\,\Omega$ e $I_s=6$ mA. 2. La rama inferior equivalente vale 500 $\Omega$, por tanto la salida ideal es $3(500)/(1000+500)=1$ V. 3. $\tau=10^4\,\Omega\times10^{-7}$ F = 1 ms; no permite identificar la función real del condensador del juguete. 4. No: el contenido armónico y la evolución temporal pueden diferir.
 \end{caja}
 \section*{Referencias}
 [1] OpenStax, University Physics 2, Ohm's Law. \url{https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law}
