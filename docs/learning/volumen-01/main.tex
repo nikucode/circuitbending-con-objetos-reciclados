@@ -2,6 +2,7 @@
 \usepackage{nikucode}
 \hypersetup{pdftitle={De la electricidad al sonido},pdfauthor={nikucode},pdflang={es-CL}}
 \begin{document}
+\renewtcolorbox{caja}[2]{enhanced,colback=#1,colframe=#1!40!ink,coltitle=ink,colbacktitle=#1,fonttitle=\bfseries\sffamily,title={#2},arc=3mm,boxrule=.5pt,left=11pt,right=11pt,top=10pt,bottom=10pt,toptitle=5pt,bottomtitle=5pt,before skip=13pt,after skip=13pt}
 \begin{titlepage}
 \vspace*{25mm}
 {\sffamily nikucode / cuadernos de aprendizaje 02\par}
@@ -12,10 +13,10 @@
 \begin{caja}{peach}{\kaocurious\ Una pregunta para comenzar}
 ¿Qué ocurre dentro de un objeto cuando presionamos un botón y escuchamos un sonido?
 \end{caja}
-Primera edición en revisión.
+Primera edición · diciembre de 2026.
 \end{titlepage}
 \begin{caja}{mint}{Cómo usar este cuaderno}
-No necesitas conocimientos previos ni comprar componentes. La \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/}{página educativa} reúne los materiales cuando el sitio esté publicado. Comienza con los ejemplos, intenta las preguntas antes de leer las soluciones y utiliza el laboratorio virtual. Si dispones de material físico, el montaje guiado es opcional. Una sesión puede dedicarse a un capítulo; no hay una velocidad obligatoria. Al terminar podrás interpretar un esquema resistivo sencillo, calcular sus magnitudes, explicar una respuesta RC y distinguir una observación sonora de una hipótesis sobre su causa.
+No necesitas conocimientos previos ni comprar componentes. La \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/}{página educativa} reúne los materiales de este volumen. Comienza con los ejemplos, intenta las preguntas antes de leer las soluciones y utiliza el laboratorio virtual. Si dispones de material físico, el montaje guiado es opcional. Una sesión puede dedicarse a un capítulo; no hay una velocidad obligatoria. Al terminar podrás interpretar un esquema resistivo sencillo, calcular sus magnitudes, explicar una respuesta RC y distinguir una observación sonora de una hipótesis sobre su causa.
 \end{caja}
 \tableofcontents
 \clearpage
@@ -158,7 +159,7 @@ En un circuito RC, la corriente cambia mientras cambia la carga del condensador.
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-3}{Abre la etapa 3}. Con 10 kiloohms y 100 microfarads, la constante de tiempo es 1 s. Duplica C, observa la curva y compara la carga y la descarga. ¿Cómo podrías utilizar un cambio temporal para imaginar un ritmo? El modelo RC aislado no genera por sí solo un ritmo periódico.
 \end{caja}
 \capitulo{Cuando la electricidad se vuelve sonido}
-Una señal es una magnitud que varía y puede transportar información. Si se repite, su período $T$ es el tiempo de un ciclo y su frecuencia $f=1/T$ indica ciclos por segundo, medidos en hertz (Hz). Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un transductor convierte una forma de energía o señal en otra. Un parlante transforma energía eléctrica en movimiento y sonido; un micrófono convierte variaciones acústicas en una señal eléctrica. El laboratorio propuesto utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
+Una señal es una magnitud que varía y puede transportar información. Si se repite, su período $T$ es el tiempo de un ciclo y su frecuencia $f=1/T$ indica ciclos por segundo, medidos en hertz (Hz). Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un transductor convierte una forma de energía o señal en otra. Un parlante transforma energía eléctrica en movimiento y sonido; un micrófono convierte variaciones acústicas en una señal eléctrica. El laboratorio utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
 
 \subsection{Escuchar una señal y observarla}
 Para una senoide ideal, $x(t)=A\sin(2\pi ft+\phi)$, donde $A$ es amplitud, $f$ frecuencia y $\phi$ fase inicial. La fase indica la posición inicial dentro del ciclo, expresada aquí en radianes. Un armónico es una componente sinusoidal cuya frecuencia es un múltiplo entero de la fundamental. Por ejemplo, con 440 Hz, el tercer armónico tiene 1320 Hz. Una onda cuadrada simétrica ideal contiene armónicos impares cuya amplitud decrece proporcionalmente a $1/n$; en una triangular simétrica decrece como $1/n^2$. Estas series ideales no implican que un parlante real reproduzca infinitas frecuencias. La frecuencia fundamental contribuye a la altura tonal; el espectro y la evolución temporal contribuyen al timbre.
@@ -193,7 +194,7 @@ Fecha y dispositivo; condición inicial; pregunta; variable que se quiere estudi
 El README del proyecto [5] relata cambios de tono, volumen y distorsión en el piano Tucán Huanger cerca de un componente 104. No hay esquema completo ni mediciones suficientes para identificar la causa. El celular Clementoni emitió un pitido breve; el camión VTech no respondió y presentaba indicios de oxidación. Estos son relatos de exploración, no diagnósticos confirmados ni ensayos calibrados.
 \capitulo{Laboratorio y desafíos}
 \begin{caja}{mint}{\kaohappy\ Abrir el laboratorio interactivo}
-\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{\textbf{Ir al laboratorio en el navegador}}. Acceso previsto para la edición publicada, sin instalación ni cuenta. El archivo local también funciona sin conexión.
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{\textbf{Ir al laboratorio en el navegador}}. Acceso sin instalación ni cuenta. El archivo local también funciona sin conexión.
 \end{caja}
 Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. Las cuatro etapas exploran corriente, división de voltaje, respuesta RC y ondas periódicas. Predice antes de cambiar los parámetros y registra qué permanece constante.
 \begin{enumerate}
@@ -223,7 +224,9 @@ Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. 
 \section*{Glosario breve}
 \addcontentsline{toc}{section}{Glosario breve}
 \textbf{Nodo:} conjunto de puntos eléctricamente unidos. \textbf{Polaridad:} relación de potencial entre terminales. \textbf{Carga externa:} circuito conectado a una salida que puede modificarla. \textbf{Constante de tiempo:} escala característica de una respuesta exponencial RC. \textbf{Frecuencia:} ciclos por segundo. \textbf{Armónico:} componente a un múltiplo entero de la frecuencia fundamental. \textbf{Transductor:} elemento que convierte energía o señales entre dominios físicos. \textbf{Hipótesis:} explicación provisional que debe contrastarse con evidencia.
+\clearpage
 \section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
 [1] OpenStax, University Physics 2, Ohm's Law. \url{https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law}
 
 [2] OpenStax, Kirchhoff's Rules. \url{https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules}
