@@ -26,8 +26,8 @@ Este cuaderno propone modelos virtuales y montajes independientes de 3 a 5 V con
 \end{caja}
 \capitulo{¿Qué está circulando?}
 La carga eléctrica $Q$ se mide en coulombs. En un conductor metálico, el desplazamiento neto de electrones tiene sentido contrario a la corriente convencional. La corriente media es $I=\Delta Q/\Delta t$. Un ampere equivale a un coulomb por segundo.
-La diferencia de potencial expresa el cambio de energía potencial eléctrica por unidad de carga entre dos puntos. Un volt equivale a un joule por coulomb. En un resistor óhmico, a temperatura aproximadamente constante, $V=IR$. La resistencia se mide en ohms. No todos los componentes son óhmicos [1].
-La potencia eléctrica absorbida es $P=VI$ con la convención pasiva; para un resistor ideal $P=I^2R=V^2/R$.
+La diferencia de potencial expresa el cambio de energía potencial eléctrica por unidad de carga entre dos puntos. Un volt equivale a un joule por coulomb. En un resistor óhmico, a temperatura aproximadamente constante, $V=IR$. La resistencia se mide en ohms ($\Omega$). No todos los componentes son óhmicos [1].
+La potencia eléctrica absorbida es $P=VI$ cuando la corriente entra por el terminal de referencia positiva del elemento; para un resistor ideal $P=I^2R=V^2/R$.
 \begin{caja}{mint}{Ejemplo}
 Con 3 V y una resistencia de $1\,\mathrm{k\Omega}$, $I=3\,\mathrm{mA}$ y $P=9\,\mathrm{mW}$. Al abrir el circuito ideal, la corriente se anula, aunque la fuente conserva su diferencia de potencial.
 \end{caja}
@@ -73,10 +73,10 @@ Así, $R_1$ une E5 con E10 y $R_2$ une A10 con E15. Los cables del portapilas va
 \foreach \x in {0,1,2,3,4}{\draw[fill=white] (\x,\y) circle (2pt);}
 \node[left] at (-.5,\y){\row};}
 \foreach \letter/\x in {A/0,B/1,C/2,D/3,E/4}{\node at (\x,1){\letter};}
-\draw[thick] (4,0)--(4,-1.5) rectangle (4.5,-3.5);
-\draw[thick] (4,-3.5)--(4,-5);
-\draw[thick] (0,-5)--(0,-7)--(4,-7)--(4,-7.5) rectangle (4.5,-9);
-\draw[thick] (4,-9)--(4,-10);
+\draw[thick] (4,0)--(4,-1.5) (4,-3.5)--(4,-5);
+\draw[fill=peach,thick] (3.75,-1.5) rectangle (4.25,-3.5);
+\draw[thick] (0,-5)--(0,-7) -- (4,-7) -- (4,-7.5) (4,-9)--(4,-10);
+\draw[fill=peach,thick] (3.75,-7.5) rectangle (4.25,-9);
 \node[right] at (4.5,-2.5){$R_1$};\node[right] at (4.5,-8.5){$R_2$};
 \node[left] at (-.8,0){+3 V};\node[left] at (-.8,-10){0 V};
 \end{tikzpicture}
