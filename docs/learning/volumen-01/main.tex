@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage{nikucode}
+\hypersetup{pdftitle={De la electricidad al sonido},pdfauthor={nikucode}}
+\begin{document}
+\begin{titlepage}
+\vspace*{25mm}
+{\sffamily nikucode / cuadernos de aprendizaje 02\par}
+\vspace{12mm}
+{\Huge\bfseries de la electricidad al sonido\par}
+{\Large Circuit Bending: fundamentos de electrónica y experimentación sonora\par}
+\vspace{15mm}
+\begin{caja}{peach}{\kaocurious\ Una pregunta para comenzar}
+¿Qué ocurre dentro de un objeto cuando presionamos un botón y escuchamos un sonido?
+\end{caja}
+Borrador de trabajo --- no es una edición publicada.
+\end{titlepage}
+\tableofcontents
+\clearpage
+\capitulo{Abrir la caja negra}
+El circuit bending explora posibilidades expresivas de circuitos existentes. Reutilizar un juguete nos permite cuestionar su función original y aprender a partir de su comportamiento. Nicolas Collins documenta esta práctica como parte de la electrónica experimental [4].
+\begin{caja}{lav}{Observar antes de explicar}
+Observa, formula una hipótesis, predice, prueba de forma controlada, registra y reconsidera. Una observación sonora no identifica por sí misma el mecanismo eléctrico que la produce.
+\end{caja}
+\begin{caja}{rose}{Seguridad antes de experimentar}
+Este cuaderno propone modelos virtuales y montajes independientes de 3 a 5 V con pilas convencionales y limitación de corriente. No intervengas equipos de red, fuentes abiertas, baterías de litio ni circuitos desconocidos energizados. Retira las pilas antes de cambiar conexiones. No hagas puentes aleatorios; verifica el esquema y la polaridad. Detén la prueba si aparece calentamiento, humo u olor anormal. No conectes placas desconocidas a equipos de audio.
+\end{caja}
+\capitulo{¿Qué está circulando?}
+La carga eléctrica $Q$ se mide en coulombs. En un conductor metálico, el desplazamiento neto de electrones tiene sentido contrario a la corriente convencional. La corriente media es $I=\Delta Q/\Delta t$. Un ampere equivale a un coulomb por segundo.
+La diferencia de potencial expresa el cambio de energía potencial eléctrica por unidad de carga entre dos puntos. Un volt equivale a un joule por coulomb. En un resistor óhmico, a temperatura aproximadamente constante, $V=IR$. La resistencia se mide en ohms. No todos los componentes son óhmicos [1].
+La potencia eléctrica absorbida es $P=VI$ con la convención pasiva; para un resistor ideal $P=I^2R=V^2/R$.
+\begin{caja}{mint}{Ejemplo}
+Con 3 V y una resistencia de $1\,\mathrm{k\Omega}$, $I=3\,\mathrm{mA}$ y $P=9\,\mathrm{mW}$. Al abrir el circuito ideal, la corriente se anula, aunque la fuente conserva su diferencia de potencial.
+\end{caja}
+\capitulo{Aprender a leer circuitos}
+Un nodo reúne terminales unidos por conductores ideales. Una rama une dos nodos; una trayectoria cerrada forma un lazo. Los símbolos representan funciones, no posiciones físicas.
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0)--(0,.8) (-.2,.8)--(.2,.8) (-.35,1.1)--(.35,1.1) (0,1.1)--(0,2)--(1,2)--(1.1,2.15)--(1.3,1.85)--(1.5,2.15)--(1.7,1.85)--(1.9,2.15)--(2.1,1.85)--(2.2,2)--(3,2)--(3,0)--(0,0);
+\node at (-.65,1.2) {$+$}; \node at (1.6,2.5) {$R$}; \node at (.6,.95) {$V_s$};
+\end{tikzpicture}
+\end{center}
+En serie, la corriente es común y $R_{\rm eq}=\sum R_i$. En paralelo, el voltaje es común y $1/R_{\rm eq}=\sum 1/R_i$. En el modelo de circuitos concentrados, Kirchhoff expresa conservación de carga en nodos y balance de voltajes en lazos [2].
+Un divisor sin carga conectada a su salida cumple $V_o=V_sR_2/(R_1+R_2)$. Una carga adicional altera el resultado.
+\begin{caja}{sky}{Del esquema a la protoboard}
+Con la alimentación desconectada, identifica qué orificios tienen continuidad con el multímetro. Los rieles pueden estar partidos. Dibuja una lista de nodos y conecta los terminales correspondientes a cada nodo. No confundas proximidad física con continuidad eléctrica.
+\end{caja}
+\capitulo{Las pequeñas piezas}
+Una resistencia limita corriente; un potenciómetro permite variar una resistencia o formar un divisor. Un condensador ideal almacena energía en un campo eléctrico: $Q=CV$, $E=CV^2/2$. La marca 104 en un condensador de código convencional representa $10\times10^4$ pF, es decir 100 nF. No indica por sí sola la función del componente.
+Un diodo conduce de forma asimétrica. Un LED requiere limitación de corriente; su caída directa depende del dispositivo. Un transistor bipolar puede controlar una corriente de colector mediante una corriente de base; verifica el pinout en la hoja de datos del modelo concreto. Los condensadores electrolíticos suelen ser polarizados.
+\capitulo{El tiempo dentro del circuito}
+Para una fuente ideal constante, un resistor y un condensador inicialmente descargado, $V_C(t)=V_s(1-e^{-t/RC})$. Durante la descarga por el resistor, $V_C(t)=V_0e^{-t/RC}$. La constante de tiempo $\tau=RC$ se mide en segundos [3]. A una constante de tiempo se alcanza aproximadamente el 63,2 por ciento del cambio; a cinco, el 99,3 por ciento.
+\begin{caja}{sun}{Predice}
+Con 10 k$\Omega$ y 100 $\mu$F, $\tau=1$ s. ¿Qué cambia si duplicas la capacitancia? El circuito RC por sí solo no genera oscilaciones sostenidas.
+\end{caja}
+\capitulo{Cuando la electricidad se vuelve sonido}
+Una señal periódica tiene frecuencia $f=1/T$. Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un parlante convierte una señal eléctrica en movimiento y sonido; un micrófono realiza una transducción en sentido inverso. El laboratorio propuesto utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
+\capitulo{Observar, medir, intervenir}
+Registra alimentación nominal, estado físico, identificación de componentes y observaciones antes de plantear cambios. Mide voltaje en paralelo; mide resistencia o continuidad sin alimentación y considera caminos alternativos de la placa. Para corriente, el instrumento se inserta en serie con rango y terminal adecuados; nunca directamente entre polos de una pila.
+\capitulo{Nuestros juguetes}
+El README del proyecto [5] relata cambios de tono, volumen y distorsión en el piano Tucán Huanger cerca de un componente 104. No hay esquema completo ni mediciones suficientes para identificar la causa. El celular Clementoni emitió un pitido breve; el camión VTech no respondió y presentaba indicios de oxidación. Estos son relatos de exploración, no diagnósticos confirmados ni ensayos calibrados.
+\capitulo{Laboratorio y desafíos}
+Las cuatro etapas propuestas exploran corriente, división de voltaje, respuesta RC y ondas periódicas. Predice antes de cambiar los parámetros y registra qué permanece constante.
+\begin{enumerate}
+\item Calcula corriente y potencia con 5 V y 1 k$\Omega$.
+\item Calcula la salida de un divisor de 5 V con $R_1=2$ k$\Omega$ y $R_2=1$ k$\Omega$ sin carga.
+\item Calcula $\tau$ para 4,7 k$\Omega$ y 100 $\mu$F.
+\item Compara períodos de 220 y 440 Hz.
+\end{enumerate}
+\begin{caja}{mint}{Soluciones comentadas}
+1. 5 mA y 25 mW. 2. $5/3$ V, aproximadamente 1,67 V. 3. 0,47 s. 4. 4,55 ms y 2,27 ms: duplicar la frecuencia reduce el período a la mitad.
+\end{caja}
+\section*{Referencias}
+[1] OpenStax, University Physics 2, Ohm's Law. \url{https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law}
+
+[2] OpenStax, Kirchhoff's Rules. \url{https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules}
+
+[3] OpenStax, RC Circuits. \url{https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits}
+
+[4] Nicolas Collins, Handmade Electronic Music: Circuit Bending. \url{https://www.nicolascollins.com/HEM3/bending.htm}
+
+[5] Proyecto original. \url{https://github.com/nikucode/circuitbending-con-objetos-reciclados}
+\end{document}
