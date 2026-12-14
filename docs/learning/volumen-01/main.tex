@@ -44,6 +44,48 @@ Un divisor sin carga conectada a su salida cumple $V_o=V_sR_2/(R_1+R_2)$. Una ca
 \begin{caja}{sky}{Del esquema a la protoboard}
 Con la alimentación desconectada, identifica qué orificios tienen continuidad con el multímetro. Los rieles pueden estar partidos. Dibuja una lista de nodos y conecta los terminales correspondientes a cada nodo. No confundas proximidad física con continuidad eléctrica.
 \end{caja}
+
+\subsection{Tres nodos, un montaje}
+Consideremos un divisor con dos resistencias de 1 k$\Omega$ y una fuente de 3 V. Nombraremos A al positivo, B al punto intermedio y C al negativo de la fuente, que será nuestra referencia de 0 V.
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) node[left]{C} -- (0,.8) (-.2,.8)--(.2,.8) (-.35,1.1)--(.35,1.1) (0,1.1)--(0,3) node[left]{A} -- (4,3) -- (4,2.8);
+\draw (4,2.8) -- (3.85,2.65)--(4.15,2.5)--(3.85,2.35)--(4.15,2.2)--(4,2.05)--(4,1.5) node[right]{B};
+\draw (4,1.5)--(4,1.25)--(3.85,1.1)--(4.15,.95)--(3.85,.8)--(4.15,.65)--(4,.5)--(4,0)--(0,0);
+\fill (4,1.5) circle (2pt);
+\node at (5,2.45){$R_1$};\node at (5,.9){$R_2$};\node at (.7,.95){3 V};
+\end{tikzpicture}
+\end{center}
+En una protoboard convencional, cada grupo A--E de una misma fila numerada forma un nodo; compruébalo antes de conectar la fuente. Para este ejemplo:
+\begin{center}
+\begin{tabular}{lll}
+Nodo & Terminales & Orificios de ejemplo\\
+A & Positivo, $R_1$ & A5, E5\\
+B & $R_1$, $R_2$ & E10, A10\\
+C & $R_2$, negativo & E15, A15
+\end{tabular}
+\end{center}
+Así, $R_1$ une E5 con E10 y $R_2$ une A10 con E15. Los cables del portapilas van a A5 y A15. Utiliza una fuente de 3 V limitada en corriente y resistencias de 1 k$\Omega$ de al menos 0,25 W; no conectes todavía la alimentación mientras verificas los nodos.
+\begin{center}
+\begin{tikzpicture}[x=.6cm,y=.35cm]
+\foreach \row/\y in {5/0,10/-5,15/-10}{
+\draw[rounded corners,fill=sky] (-.4,\y-.6) rectangle (4.4,\y+.6);
+\foreach \x in {0,1,2,3,4}{\draw[fill=white] (\x,\y) circle (2pt);}
+\node[left] at (-.5,\y){\row};}
+\foreach \letter/\x in {A/0,B/1,C/2,D/3,E/4}{\node at (\x,1){\letter};}
+\draw[thick] (4,0)--(4,-1.5) rectangle (4.5,-3.5);
+\draw[thick] (4,-3.5)--(4,-5);
+\draw[thick] (0,-5)--(0,-7)--(4,-7)--(4,-7.5) rectangle (4.5,-9);
+\draw[thick] (4,-9)--(4,-10);
+\node[right] at (4.5,-2.5){$R_1$};\node[right] at (4.5,-8.5){$R_2$};
+\node[left] at (-.8,0){+3 V};\node[left] at (-.8,-10){0 V};
+\end{tikzpicture}
+\end{center}
+El dibujo omite filas intermedias y representa conexiones, no dimensiones físicas. En el circuito ideal circulan 1,5 mA; B está a 1,5 V respecto de C. Cada resistencia disipa 2,25 mW.
+\begin{caja}{mint}{Medir y comparar}
+Conecta el multímetro en modo voltaje continuo: punta negra en C, roja en B. Predice 1,5 V. Si difiere, comprueba la tensión real de la fuente y los valores de las resistencias antes de atribuir el error al modelo.
+\end{caja}
+
 \capitulo{Las pequeñas piezas}
 Una resistencia limita corriente; un potenciómetro permite variar una resistencia o formar un divisor. Un condensador ideal almacena energía en un campo eléctrico: $Q=CV$, $E=CV^2/2$. La marca 104 en un condensador de código convencional representa $10\times10^4$ pF, es decir 100 nF. No indica por sí sola la función del componente.
 Un diodo conduce de forma asimétrica. Un LED requiere limitación de corriente; su caída directa depende del dispositivo. Un transistor bipolar puede controlar una corriente de colector mediante una corriente de base; verifica el pinout en la hoja de datos del modelo concreto. Los condensadores electrolíticos suelen ser polarizados.
@@ -59,7 +101,7 @@ Registra alimentación nominal, estado físico, identificación de componentes y
 \capitulo{Nuestros juguetes}
 El README del proyecto [5] relata cambios de tono, volumen y distorsión en el piano Tucán Huanger cerca de un componente 104. No hay esquema completo ni mediciones suficientes para identificar la causa. El celular Clementoni emitió un pitido breve; el camión VTech no respondió y presentaba indicios de oxidación. Estos son relatos de exploración, no diagnósticos confirmados ni ensayos calibrados.
 \capitulo{Laboratorio y desafíos}
-Las cuatro etapas propuestas exploran corriente, división de voltaje, respuesta RC y ondas periódicas. Predice antes de cambiar los parámetros y registra qué permanece constante.
+Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. Las cuatro etapas exploran corriente, división de voltaje, respuesta RC y ondas periódicas. Predice antes de cambiar los parámetros y registra qué permanece constante.
 \begin{enumerate}
 \item Calcula corriente y potencia con 5 V y 1 k$\Omega$.
 \item Calcula la salida de un divisor de 5 V con $R_1=2$ k$\Omega$ y $R_2=1$ k$\Omega$ sin carga.
