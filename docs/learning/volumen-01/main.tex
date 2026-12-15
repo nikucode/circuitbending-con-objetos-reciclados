@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage{nikucode}
+\hypersetup{pdftitle={De la electricidad al sonido},pdfauthor={nikucode},pdflang={es-CL}}
+\begin{document}
+\renewtcolorbox{caja}[2]{enhanced,colback=#1,colframe=#1!40!ink,coltitle=ink,colbacktitle=#1,fonttitle=\bfseries\sffamily,title={#2},arc=3mm,boxrule=.5pt,left=11pt,right=11pt,top=10pt,bottom=10pt,toptitle=5pt,bottomtitle=5pt,before skip=13pt,after skip=13pt}
+\begin{titlepage}
+\vspace*{25mm}
+{\sffamily nikucode / cuadernos de aprendizaje 02\par}
+\vspace{12mm}
+{\Huge\bfseries de la electricidad al sonido\par}
+{\Large Circuit Bending: fundamentos de electrónica y experimentación sonora\par}
+\vspace{15mm}
+\begin{caja}{peach}{\kaocurious\ Una pregunta para comenzar}
+¿Qué ocurre dentro de un objeto cuando presionamos un botón y escuchamos un sonido?
+\end{caja}
+Primera edición · diciembre de 2026.
+\end{titlepage}
+\begin{caja}{mint}{Cómo usar este cuaderno}
+No necesitas conocimientos previos ni comprar componentes. La \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/}{página educativa} reúne los materiales de este volumen. Comienza con los ejemplos, intenta las preguntas antes de leer las soluciones y utiliza el laboratorio virtual. Si dispones de material físico, el montaje guiado es opcional. Una sesión puede dedicarse a un capítulo; no hay una velocidad obligatoria. Al terminar podrás interpretar un esquema resistivo sencillo, calcular sus magnitudes, explicar una respuesta RC y distinguir una observación sonora de una hipótesis sobre su causa.
+\end{caja}
+\tableofcontents
+\clearpage
+\capitulo{Abrir la caja negra}
+El circuit bending explora posibilidades expresivas de circuitos existentes. Reutilizar un juguete nos permite cuestionar su función original y aprender a partir de su comportamiento. Nicolas Collins documenta esta práctica como parte de la electrónica experimental [4].
+\begin{caja}{lav}{Observar antes de explicar}
+Observa, formula una hipótesis, predice, prueba de forma controlada, registra y reconsidera. Una observación sonora no identifica por sí misma el mecanismo eléctrico que la produce.
+\end{caja}
+\begin{caja}{rose}{Seguridad antes de experimentar}
+Este cuaderno propone modelos virtuales y montajes independientes de 3 a 5 V con pilas convencionales y limitación de corriente. No intervengas equipos de red, fuentes abiertas, baterías de litio ni circuitos desconocidos energizados. Retira las pilas antes de cambiar conexiones. No hagas puentes aleatorios; verifica el esquema y la polaridad. Detén la prueba si aparece calentamiento, humo u olor anormal. No conectes placas desconocidas a equipos de audio.
+\end{caja}
+\capitulo{¿Qué está circulando?}
+La carga eléctrica $Q$ es una propiedad de la materia y se mide en coulombs (C). Existen cargas positivas y negativas: las de igual signo se repelen y las de signo contrario se atraen. Un campo eléctrico ejerce fuerzas sobre las cargas. Una pila mantiene una diferencia de potencial que, al cerrar un circuito conductor, permite establecer una corriente. En un conductor metálico, el desplazamiento neto de electrones tiene sentido contrario a la corriente convencional. La corriente media es $I=\Delta Q/\Delta t$. Un ampere equivale a un coulomb por segundo.
+La diferencia de potencial expresa el cambio de energía potencial eléctrica por unidad de carga entre dos puntos. Un volt equivale a un joule por coulomb. En un resistor óhmico, a temperatura aproximadamente constante, $V=IR$. La resistencia se mide en ohms ($\Omega$). No todos los componentes son óhmicos [1]. La polaridad indica qué terminal tiene mayor potencial respecto del otro; no es una propiedad absoluta de un punto aislado. Puede existir voltaje sin corriente, como entre los terminales de una pila desconectada.
+La potencia eléctrica absorbida es $P=VI$ cuando la corriente entra por el terminal de referencia positiva del elemento; para un resistor ideal $P=I^2R=V^2/R$.
+\begin{caja}{mint}{Ejemplo}
+Con 3 V y una resistencia de $1\,\mathrm{k\Omega}$, $I=3\,\mathrm{mA}$ y $P=9\,\mathrm{mW}$. Al abrir el circuito ideal, la corriente se anula, aunque la fuente conserva su diferencia de potencial.
+\end{caja}
+\subsection{De la energía a la señal}
+La resistencia no consume carga: en régimen estacionario entra y sale la misma corriente. Transforma energía eléctrica principalmente en calor. Una corriente continua mantiene su sentido; una corriente alterna lo invierte periódicamente. Una señal variable puede incluir una componente continua y otra variable. Estas distinciones nos ayudarán a entender cómo un juguete alimentado por pilas puede producir sonidos.
+\subsection{Unidades sin miedo}
+El prefijo kilo multiplica por mil; mili divide por mil; micro divide por un millón; nano divide por mil millones. Por ejemplo, $2,2\,\mathrm{k\Omega}=2200\,\Omega$, $3\,\mathrm{mA}=0,003\,\mathrm{A}$ y $100\,\mathrm{nF}=0,1\,\mu\mathrm{F}$. Convierte a unidades SI antes de sustituir en una ecuación.
+\begin{caja}{sun}{Un procedimiento que podemos repetir}
+Identifica las magnitudes conocidas y la incógnita. Escribe la relación física, despeja simbólicamente, convierte unidades, sustituye y comprueba si el resultado tiene sentido. Con 3 V y 2,2 k$\Omega$, $I=3/2200$ A, aproximadamente 1,36 mA. Si aumentamos la resistencia a voltaje constante, esperamos menos corriente, no más.
+\end{caja}
+\begin{caja}{mint}{Experimenta 01: corriente y potencia}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-1}{Abre la etapa 1 del laboratorio}. Con 3 V, cambia de 1 k$\Omega$ a 2,2 k$\Omega$. Predice la corriente antes de mover el control. Abre el interruptor y explica por qué la corriente se anula. Pregunta creativa: ¿qué cambiaría si una resistencia pudiera variar con un gesto?
+\end{caja}
+\capitulo{Aprender a leer circuitos}
+Un nodo reúne terminales unidos por conductores ideales. Una rama une dos nodos; una trayectoria cerrada forma un lazo. Los símbolos representan funciones, no posiciones físicas.
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0)--(0,.8) (-.2,.8)--(.2,.8) (-.35,1.1)--(.35,1.1) (0,1.1)--(0,2)--(1,2)--(1.1,2.15)--(1.3,1.85)--(1.5,2.15)--(1.7,1.85)--(1.9,2.15)--(2.1,1.85)--(2.2,2)--(3,2)--(3,0)--(0,0);
+\node at (-.65,1.2) {$+$}; \node at (1.6,2.5) {$R$}; \node at (.6,.95) {$V_s$};
+\end{tikzpicture}
+\end{center}
+Descripción del esquema: una fuente y una resistencia forman un único camino cerrado. La placa larga de la fuente indica el terminal positivo.
+
+En serie, la corriente es común y $R_{\rm eq}=\sum R_i$. En paralelo, el voltaje es común y $1/R_{\rm eq}=\sum 1/R_i$. En el modelo de circuitos concentrados, Kirchhoff expresa conservación de carga en nodos y balance de voltajes en lazos [2].
+Un divisor sin carga conectada a su salida cumple $V_o=V_sR_2/(R_1+R_2)$. Una carga adicional altera el resultado.
+\begin{caja}{sky}{Del esquema a la protoboard}
+Con la alimentación desconectada, identifica qué orificios tienen continuidad con el multímetro. Los rieles pueden estar partidos. Dibuja una lista de nodos y conecta los terminales correspondientes a cada nodo. No confundas proximidad física con continuidad eléctrica.
+\end{caja}
+
+\subsection{Kirchhoff paso a paso}
+Imagina una fuente ideal de 3 V conectada a dos resistencias de 1 k$\Omega$ en paralelo. Cada rama tiene 3 V entre sus terminales; la ley de Ohm da $I_1=I_2=3$ mA. En el nodo donde se separan las ramas, la corriente entrante es $I_s=I_1+I_2=6$ mA. No desaparece corriente en el nodo.
+En serie, con las mismas resistencias, la corriente es $I=3/2000$ A. Recorriendo el lazo en el sentido de la corriente, la fuente representa una subida de 3 V y cada resistor una caída de 1,5 V: $3-1,5-1,5=0$. La referencia de potencial es una elección; no es necesario que exista una conexión física a tierra.
+\begin{caja}{sky}{Cruces y conexiones}
+Un punto de unión indica un nodo compartido. Un cruce sin unión generalmente representa conductores independientes; comprueba la convención del esquema. En una protoboard, dos orificios cercanos no necesariamente pertenecen al mismo nodo.
+\end{caja}
+\subsection{Tres nodos, un montaje}
+Consideremos un divisor con dos resistencias de 1 k$\Omega$ y una fuente de 3 V. Nombraremos A al positivo, B al punto intermedio y C al negativo de la fuente, que será nuestra referencia de 0 V.
+\begin{center}
+\begin{tikzpicture}
+\draw (0,0) node[left]{C} -- (0,.8) (-.2,.8)--(.2,.8) (-.35,1.1)--(.35,1.1) (0,1.1)--(0,3) node[left]{A} -- (4,3) -- (4,2.8);
+\draw (4,2.8) -- (3.85,2.65)--(4.15,2.5)--(3.85,2.35)--(4.15,2.2)--(4,2.05)--(4,1.5) node[right]{B};
+\draw (4,1.5)--(4,1.25)--(3.85,1.1)--(4.15,.95)--(3.85,.8)--(4.15,.65)--(4,.5)--(4,0)--(0,0);
+\fill (4,1.5) circle (2pt);
+\node at (5,2.45){$R_1$};\node at (5,.9){$R_2$};\node at (.7,.95){3 V};
+\end{tikzpicture}
+\end{center}
+Descripción del divisor: la fuente mantiene A a 3 V respecto de C; R1 conecta A con B y R2 conecta B con C. B es la salida.
+
+En una protoboard convencional, cada grupo A--E de una misma fila numerada forma un nodo; compruébalo antes de conectar la fuente. Para este ejemplo:
+\begin{center}
+\begin{tabular}{lll}
+Nodo & Terminales & Orificios de ejemplo\\
+A & Positivo, $R_1$ & A5, E5\\
+B & $R_1$, $R_2$ & E10, A10\\
+C & $R_2$, negativo & E15, A15
+\end{tabular}
+\end{center}
+Así, $R_1$ une E5 con E10 y $R_2$ une A10 con E15. Los cables del portapilas van a A5 y A15. Utiliza una fuente de 3 V limitada en corriente y resistencias de 1 k$\Omega$ de al menos 0,25 W; no conectes todavía la alimentación mientras verificas los nodos.
+\begin{center}
+\begin{tikzpicture}[x=.6cm,y=.35cm]
+\foreach \row/\y in {5/0,10/-5,15/-10}{
+\draw[rounded corners,fill=sky] (-.4,\y-.6) rectangle (4.4,\y+.6);
+\foreach \x in {0,1,2,3,4}{\draw[fill=white] (\x,\y) circle (2pt);}
+\node[left] at (-.5,\y){\row};}
+\foreach \letter/\x in {A/0,B/1,C/2,D/3,E/4}{\node at (\x,2.65){\letter};}
+\draw[thick] (4,0)--(4,-1.5) (4,-3.5)--(4,-5);
+\draw[fill=peach,thick] (3.75,-1.5) rectangle (4.25,-3.5);
+\draw[thick] (0,-5)--(0,-7) -- (4,-7) -- (4,-7.5) (4,-9)--(4,-10);
+\draw[fill=peach,thick] (3.75,-7.5) rectangle (4.25,-9);
+\node[right] at (4.5,-2.5){$R_1$};\node[right] at (4.5,-8.5){$R_2$};
+\draw[thick,red!65!black] (0,0)--(-.65,1.55)--(-2.1,1.55) node[left]{+3 V};
+\draw[thick] (0,-10)--(0,-12.1)--(-2.1,-12.1) node[left]{0 V};
+\end{tikzpicture}
+\end{center}
+El dibujo omite filas intermedias y representa conexiones, no dimensiones físicas. En el circuito ideal circulan 1,5 mA; B está a 1,5 V respecto de C. Cada resistencia disipa 2,25 mW.
+\begin{caja}{mint}{Medir y comparar}
+Conecta el multímetro en modo voltaje continuo: punta negra en C, roja en B. Predice 1,5 V. Si difiere, comprueba la tensión real de la fuente y los valores de las resistencias antes de atribuir el error al modelo.
+\end{caja}
+
+\begin{caja}{mint}{Experimenta 02: repartir el voltaje}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-2}{Abre la etapa 2}. Con resistencias iguales, predice la mitad de los 5 V del modelo. Cambia solamente R2 y compara las dos caídas. Este laboratorio no incluye carga externa: el desafío final estudia ese caso por separado. Un cursor resistivo puede convertir un gesto en una variación de voltaje.
+\end{caja}
+\capitulo{Las pequeñas piezas}
+Una resistencia limita corriente; un potenciómetro permite variar una resistencia o formar un divisor. Un condensador ideal almacena energía en un campo eléctrico: $Q=CV$, $E=CV^2/2$. La marca 104 en un condensador de código convencional representa $10\times10^4$ pF, es decir 100 nF. No indica por sí sola la función del componente.
+Un diodo tiene dos terminales, ánodo y cátodo. En polarización directa, el ánodo está a mayor potencial y la corriente puede crecer rápidamente; en inversa, la corriente suele ser pequeña hasta alcanzar condiciones de ruptura. No es un interruptor perfecto.
+
+Un LED es un diodo que emite luz. Requiere limitación de corriente; su caída directa depende del dispositivo. Los condensadores electrolíticos suelen ser polarizados y deben respetar su tensión nominal y la orientación indicada. Descárgalos de forma segura antes de medir resistencia o continuidad.
+
+Un transistor bipolar tiene base, colector y emisor. En un NPN, una corriente de base puede controlar la corriente que circula del colector al emisor; la relación depende del régimen de funcionamiento. Verifica la distribución física de terminales (pinout) en la hoja de datos del modelo concreto.
+
+\subsection{Reconocer antes de conectar}
+Una marca, un color o una forma son pistas, no garantías de identidad. Si una pieza está en una placa, sus conexiones pueden alterar la lectura del multímetro. Consulta la hoja de datos cuando haya un código identificable.
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[thick] (0,0)--(1,0) (3,0)--(4,0);
+\draw[fill=peach,rounded corners] (1,-.35) rectangle (3,.35);
+\foreach \x/\col in {1.3/brown,1.65/black,2/red,2.7/yellow!70!brown}{\draw[line width=4pt,\col] (\x,-.3)--(\x,.3);}
+\node[align=center,text width=3.5cm] at (2,-1.2){Resistencia\\1 k$\Omega$, tolerancia 5\%};
+\draw[thick] (5,0)--(5.7,0) (6,0)--(6.7,0);
+\draw[thick] (5.7,-.4)--(5.7,.4) (6,-.4)--(6,.4);
+\node[align=center,text width=2.6cm] at (5.85,-1.2){Condensador\\símbolo ideal};
+\end{tikzpicture}
+\end{center}
+Descripción de la figura: el resistor axial tiene cuatro franjas, en orden marrón, negro, rojo y dorado. El símbolo de condensador ideal consiste en dos placas paralelas separadas.
+
+En un resistor de cuatro bandas, marrón, negro, rojo y dorado representan 10 multiplicado por $10^2$ ohms, con tolerancia nominal del 5 por ciento. La tolerancia no es una medición de la pieza concreta. En una resistencia de cinco bandas la interpretación cambia. En los condensadores cerámicos con código de tres cifras, 104 equivale a 100 nF o 0,1 $\mu$F; no todos los fabricantes emplean la misma convención.
+\subsection{Potenciómetro: una resistencia con cursor}
+Un potenciómetro tiene dos extremos de una pista resistiva y un cursor móvil. Entre extremos se mide aproximadamente su resistencia nominal; entre cursor y un extremo, un valor que depende de su posición. En un divisor de voltaje, conecta los extremos a los potenciales de referencia y toma la salida en el cursor. No confundas el ajuste mecánico con una respuesta necesariamente lineal. Nunca sustituyas una resistencia de protección por un potenciómetro que pueda ajustarse a cero sin otra limitación.
+\subsection{LED: de la corriente a la luz}
+El LED emite luz al polarizarse directamente. En un modelo aproximado, con fuente de 3 V, caída directa supuesta de 2 V y resistencia de 1 k$\Omega$, se obtiene $I=(3-2)/1000=1$ mA. La caída real depende de corriente, temperatura y dispositivo; el LED podría verse muy tenue. Identifica ánodo y cátodo mediante la documentación y no solamente por el largo de las patas.
+\subsection{Transistores y actuadores}
+Un transistor NPN puede actuar como interruptor electrónico. Para utilizarlo se necesita una resistencia de base, una carga apropiada y una alimentación compatible. Una carga inductiva, como un motor, puede requerir protección frente a sobretensiones al desconectarse. No se propone aquí un montaje universal: los valores y el pinout dependen del componente y de la corriente de carga.
+\begin{caja}{lav}{Preguntas que podemos llevar a un juguete}
+¿Qué elemento detecta nuestra acción? ¿Qué parte controla la salida? ¿Qué componente transforma la energía eléctrica en luz, movimiento o sonido? Dibujar bloques funcionales antes de intentar reconstruir cada pista es una estrategia válida.
+\end{caja}
+
+\capitulo{El tiempo dentro del circuito}
+Para una fuente ideal constante, un resistor y un condensador inicialmente descargado, $V_C(t)=V_s(1-e^{-t/RC})$. Durante la descarga por el resistor, $V_C(t)=V_0e^{-t/RC}$. La constante de tiempo $\tau=RC$ se mide en segundos [3]. A una constante de tiempo se alcanza aproximadamente el 63,2 por ciento del cambio; a cinco, el 99,3 por ciento.
+\begin{caja}{sun}{Predice}
+Con 10 k$\Omega$ y 100 $\mu$F, $\tau=1$ s. ¿Qué cambia si duplicas la capacitancia? El circuito RC por sí solo no genera oscilaciones sostenidas.
+\end{caja}
+\subsection{Del cambio al ritmo}
+En un circuito RC, la corriente cambia mientras cambia la carga del condensador. Para repetir el proceso se necesita un mecanismo adicional, por ejemplo una conmutación que alterne carga y descarga al alcanzar ciertos umbrales. Con alimentación y realimentación apropiadas, un oscilador puede repetir ciclos sin intervención manual. Esto no identifica el mecanismo del piano Tucán.
+\begin{caja}{mint}{Experimenta 03: el tiempo}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-3}{Abre la etapa 3}. Con 10 kiloohms y 100 microfarads, la constante de tiempo es 1 s. Duplica C, observa la curva y compara la carga y la descarga. ¿Cómo podrías utilizar un cambio temporal para imaginar un ritmo? El modelo RC aislado no genera por sí solo un ritmo periódico.
+\end{caja}
+\capitulo{Cuando la electricidad se vuelve sonido}
+Una señal es una magnitud que varía y puede transportar información. Si se repite, su período $T$ es el tiempo de un ciclo y su frecuencia $f=1/T$ indica ciclos por segundo, medidos en hertz (Hz). Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un transductor convierte una forma de energía o señal en otra. Un parlante transforma energía eléctrica en movimiento y sonido; un micrófono convierte variaciones acústicas en una señal eléctrica. El laboratorio utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
+
+\subsection{Escuchar una señal y observarla}
+Para una senoide ideal, $x(t)=A\sin(2\pi ft+\phi)$, donde $A$ es amplitud, $f$ frecuencia y $\phi$ fase inicial. La fase indica la posición inicial dentro del ciclo, expresada aquí en radianes. Un armónico es una componente sinusoidal cuya frecuencia es un múltiplo entero de la fundamental. Por ejemplo, con 440 Hz, el tercer armónico tiene 1320 Hz. Una onda cuadrada simétrica ideal contiene armónicos impares cuya amplitud decrece proporcionalmente a $1/n$; en una triangular simétrica decrece como $1/n^2$. Estas series ideales no implican que un parlante real reproduzca infinitas frecuencias. La frecuencia fundamental contribuye a la altura tonal; el espectro y la evolución temporal contribuyen al timbre.
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.55cm]
+\foreach \y/\label in {4.5/Senoidal,2.25/Cuadrada,0/Triangular}{
+\draw[gray!70] (0,\y)--(8,\y);
+\node[left] at (0,\y){\label};}
+\draw[thick] plot[domain=0:8,samples=120] (\x,{4.5+sin(180*\x)});
+\draw[thick] (0,3.25)--(1,3.25)--(1,1.25)--(2,1.25)--(2,3.25)--(3,3.25)--(3,1.25)--(4,1.25)--(4,3.25)--(5,3.25)--(5,1.25)--(6,1.25)--(6,3.25)--(7,3.25)--(7,1.25)--(8,1.25);
+\draw[thick] (0,0)--(.5,1)--(1.5,-1)--(2.5,1)--(3.5,-1)--(4.5,1)--(5.5,-1)--(6.5,1)--(7.5,-1)--(8,0);
+\draw[->] (0,-1.4)--(8.6,-1.4) node[right]{tiempo};
+\foreach \x/\t in {0/0,2/T,4/2T,6/3T,8/4T}{\draw (\x,-1.35)--(\x,-1.5) node[below]{$\t$};}
+\end{tikzpicture}
+\end{center}
+Descripción de la figura: la senoide cambia suavemente, la cuadrada alterna dos niveles y la triangular sube y baja linealmente. Cada una completa cuatro ciclos en el intervalo dibujado. La amplitud vertical es relativa y sin unidades; T representa un período.
+Las tres formas representan la misma frecuencia y amplitud, con desplazamiento vertical para compararlas. El laboratorio permite modificar ambas magnitudes. El audio digital generado por el navegador es una demostración, no una medición del voltaje en un circuito ni de la intensidad acústica. Escuchar es opcional: se pueden comparar las señales visualmente y mediante sus períodos.
+\subsection{¿Dónde aparece el tiempo en un juguete?}
+Un circuito puede generar señales mediante osciladores, temporizadores o procesamiento digital. Un condensador podría formar parte de una red de temporización, filtrado, desacoplamiento o acoplamiento de señales. Su presencia no prueba ninguna de esas funciones. En nuestro piano Tucán la hipótesis debe permanecer abierta hasta identificar las conexiones y realizar mediciones controladas.
+
+\begin{caja}{mint}{Experimenta 04: texturas sonoras}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-4}{Abre la etapa 4}. Conserva 440 Hz y cambia la forma de onda. Luego duplica la frecuencia y compara los períodos. Puedes realizar toda la actividad sin escuchar; si eliges activar el sonido, baja antes el volumen del dispositivo. Imagina una composición que combine diferentes formas de onda sin cambiar la altura fundamental.
+\end{caja}
+\capitulo{Observar, medir, intervenir}
+Registra alimentación nominal, estado físico, identificación de componentes y observaciones antes de plantear cambios. Mide voltaje en paralelo; mide resistencia o continuidad sin alimentación y considera caminos alternativos de la placa. Para corriente, el instrumento se inserta en serie con rango y terminal adecuados; nunca directamente entre polos de una pila.
+\subsection{Diagnóstico sin adivinar}
+Si un dispositivo no responde, no concluyas inmediatamente que su circuito integrado está dañado. Retira las pilas, inspecciona visualmente contactos y cables, comprueba la tensión de las pilas por separado y documenta lo que puedas identificar. No energices una placa deteriorada ni intentes puentear conexiones desconocidas.
+\begin{caja}{peach}{Una bitácora mínima}
+Fecha y dispositivo; condición inicial; pregunta; variable que se quiere estudiar; predicción; procedimiento seguro; observación o medición con unidades; posibles explicaciones; límites de la evidencia; siguiente pregunta. Si no hubo cambio, regístralo también.
+\end{caja}
+\capitulo{Nuestros juguetes}
+El README del proyecto [5] relata cambios de tono, volumen y distorsión en el piano Tucán Huanger cerca de un componente 104. No hay esquema completo ni mediciones suficientes para identificar la causa. El celular Clementoni emitió un pitido breve; el camión VTech no respondió y presentaba indicios de oxidación. Estos son relatos de exploración, no diagnósticos confirmados ni ensayos calibrados.
+\capitulo{Laboratorio y desafíos}
+\begin{caja}{mint}{\kaohappy\ Abrir el laboratorio interactivo}
+\href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html}{\textbf{Ir al laboratorio en el navegador}}. Acceso sin instalación ni cuenta. El archivo local también funciona sin conexión.
+\end{caja}
+Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. Las cuatro etapas exploran corriente, división de voltaje, respuesta RC y ondas periódicas. Predice antes de cambiar los parámetros y registra qué permanece constante.
+\begin{enumerate}
+\item Calcula corriente y potencia con 5 V y 1 k$\Omega$.
+\item Calcula la salida de un divisor de 5 V con $R_1=2$ k$\Omega$ y $R_2=1$ k$\Omega$ sin carga.
+\item Calcula $\tau$ para 4,7 k$\Omega$ y 100 $\mu$F.
+\item Compara períodos de 220 y 440 Hz.
+\end{enumerate}
+\begin{caja}{mint}{Soluciones comentadas}
+\begin{enumerate}
+\item Convierte 1 kiloohm a 1000 ohms. $I=5/1000$ A = 5 mA; $P=5(0,005)$ W = 25 mW.
+\item La resistencia total es 3000 ohms. $V_o=5(1000)/3000$ V, aproximadamente 1,67 V.
+\item Convierte R a 4700 ohms y C a $100\times10^{-6}$ F. Su producto es 0,47 s.
+\item $T=1/220$ s y $T=1/440$ s: aproximadamente 4,55 ms y 2,27 ms. Duplicar f reduce T a la mitad.
+\end{enumerate}
+\end{caja}
+\subsection{Desafíos de transferencia}
+\begin{enumerate}
+\item Dos resistencias de 1 k$\Omega$ están en paralelo a 3 V. Calcula la resistencia equivalente y la corriente total.
+\item Un divisor de 3 V con resistencias iguales de 1 k$\Omega$ tiene una carga adicional de 1 k$\Omega$ en paralelo con la resistencia inferior. ¿Sigue siendo 1,5 V la salida?
+\item Un condensador de 100 nF se conecta en un modelo RC con 10 k$\Omega$. Calcula la constante de tiempo; ¿demuestra eso que el componente 104 del piano cumple esa función?
+\item Dos señales de 440 Hz poseen distinta forma de onda. ¿Es suficiente conocer su frecuencia para afirmar que suenan igual?
+\end{enumerate}
+\begin{caja}{mint}{Razonamiento y soluciones}
+1. $R_{\rm eq}=500\,\Omega$ e $I_s=6$ mA. 2. La rama inferior equivalente vale 500 $\Omega$, por tanto la salida ideal es $3(500)/(1000+500)=1$ V. 3. $\tau=10^4\,\Omega\times10^{-7}$ F = 1 ms; no permite identificar la función real del condensador del juguete. 4. No: el contenido armónico y la evolución temporal pueden diferir.
+\end{caja}
+\clearpage
+\section*{Glosario breve}
+\addcontentsline{toc}{section}{Glosario breve}
+\textbf{Nodo:} conjunto de puntos eléctricamente unidos. \textbf{Polaridad:} relación de potencial entre terminales. \textbf{Carga externa:} circuito conectado a una salida que puede modificarla. \textbf{Constante de tiempo:} escala característica de una respuesta exponencial RC. \textbf{Frecuencia:} ciclos por segundo. \textbf{Armónico:} componente a un múltiplo entero de la frecuencia fundamental. \textbf{Transductor:} elemento que convierte energía o señales entre dominios físicos. \textbf{Hipótesis:} explicación provisional que debe contrastarse con evidencia.
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+[1] OpenStax, University Physics 2, Ohm's Law. \url{https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law}
+
+[2] OpenStax, Kirchhoff's Rules. \url{https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules}
+
+[3] OpenStax, RC Circuits. \url{https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits}
+
+[4] Nicolas Collins, Handmade Electronic Music: Circuit Bending. \url{https://www.nicolascollins.com/HEM3/bending.htm}
+
+[5] Proyecto original. \url{https://github.com/nikucode/circuitbending-con-objetos-reciclados}
+\end{document}
