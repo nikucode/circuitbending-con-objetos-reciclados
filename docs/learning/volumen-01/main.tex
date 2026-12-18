@@ -13,7 +13,7 @@
 \begin{caja}{peach}{\kaocurious\ Una pregunta para comenzar}
 ¿Qué ocurre dentro de un objeto cuando presionamos un botón y escuchamos un sonido?
 \end{caja}
-Primera edición · diciembre de 2026.
+Primera edición revisada · diciembre de 2026.
 \end{titlepage}
 \begin{caja}{mint}{Cómo usar este cuaderno}
 No necesitas conocimientos previos ni comprar componentes. La \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/}{página educativa} reúne los materiales de este volumen. Comienza con los ejemplos, intenta las preguntas antes de leer las soluciones y utiliza el laboratorio virtual. Si dispones de material físico, el montaje guiado es opcional. Una sesión puede dedicarse a un capítulo; no hay una velocidad obligatoria. Al terminar podrás interpretar un esquema resistivo sencillo, calcular sus magnitudes, explicar una respuesta RC y distinguir una observación sonora de una hipótesis sobre su causa.
@@ -29,7 +29,7 @@ Observa, formula una hipótesis, predice, prueba de forma controlada, registra y
 Este cuaderno propone modelos virtuales y montajes independientes de 3 a 5 V con pilas convencionales y limitación de corriente. No intervengas equipos de red, fuentes abiertas, baterías de litio ni circuitos desconocidos energizados. Retira las pilas antes de cambiar conexiones. No hagas puentes aleatorios; verifica el esquema y la polaridad. Detén la prueba si aparece calentamiento, humo u olor anormal. No conectes placas desconocidas a equipos de audio.
 \end{caja}
 \capitulo{¿Qué está circulando?}
-La carga eléctrica $Q$ es una propiedad de la materia y se mide en coulombs (C). Existen cargas positivas y negativas: las de igual signo se repelen y las de signo contrario se atraen. Un campo eléctrico ejerce fuerzas sobre las cargas. Una pila mantiene una diferencia de potencial que, al cerrar un circuito conductor, permite establecer una corriente. En un conductor metálico, el desplazamiento neto de electrones tiene sentido contrario a la corriente convencional. La corriente media es $I=\Delta Q/\Delta t$. Un ampere equivale a un coulomb por segundo.
+La carga eléctrica $Q$ es una propiedad de la materia y se mide en coulombs (C). Existen cargas positivas y negativas: las de igual signo se repelen y las de signo contrario se atraen. Un campo eléctrico ejerce fuerzas sobre las cargas. Una pila mantiene una diferencia de potencial que, al cerrar un circuito conductor, permite establecer una corriente. En un conductor metálico, el desplazamiento neto de electrones tiene sentido contrario a la corriente convencional. La corriente media es $I=\Delta Q/\Delta t$, donde $\Delta$ indica la diferencia entre dos valores: aquí, la carga transferida y el tiempo transcurrido. Un ampere equivale a un coulomb por segundo.
 La diferencia de potencial expresa el cambio de energía potencial eléctrica por unidad de carga entre dos puntos. Un volt equivale a un joule por coulomb. En un resistor óhmico, a temperatura aproximadamente constante, $V=IR$. La resistencia se mide en ohms ($\Omega$). No todos los componentes son óhmicos [1]. La polaridad indica qué terminal tiene mayor potencial respecto del otro; no es una propiedad absoluta de un punto aislado. Puede existir voltaje sin corriente, como entre los terminales de una pila desconectada.
 La potencia eléctrica absorbida es $P=VI$ cuando la corriente entra por el terminal de referencia positiva del elemento; para un resistor ideal $P=I^2R=V^2/R$.
 \begin{caja}{mint}{Ejemplo}
@@ -55,7 +55,7 @@ Un nodo reúne terminales unidos por conductores ideales. Una rama une dos nodos
 \end{center}
 Descripción del esquema: una fuente y una resistencia forman un único camino cerrado. La placa larga de la fuente indica el terminal positivo.
 
-En serie, la corriente es común y $R_{\rm eq}=\sum R_i$. En paralelo, el voltaje es común y $1/R_{\rm eq}=\sum 1/R_i$. En el modelo de circuitos concentrados, Kirchhoff expresa conservación de carga en nodos y balance de voltajes en lazos [2].
+En serie, la corriente es común y $R_{\rm eq}=\sum R_i$. En paralelo, el voltaje es común y $1/R_{\rm eq}=\sum 1/R_i$. El símbolo $\sum$ significa sumar los términos de todas las resistencias: en serie sumamos sus valores; en paralelo sumamos sus inversos. En el modelo de circuitos concentrados, Kirchhoff expresa conservación de carga en nodos y balance de voltajes en lazos [2].
 Un divisor sin carga conectada a su salida cumple $V_o=V_sR_2/(R_1+R_2)$. Una carga adicional altera el resultado.
 \begin{caja}{sky}{Del esquema a la protoboard}
 Con la alimentación desconectada, identifica qué orificios tienen continuidad con el multímetro. Los rieles pueden estar partidos. Dibuja una lista de nodos y conecta los terminales correspondientes a cada nodo. No confundas proximidad física con continuidad eléctrica.
@@ -149,7 +149,7 @@ Un transistor NPN puede actuar como interruptor electrónico. Para utilizarlo se
 \end{caja}
 
 \capitulo{El tiempo dentro del circuito}
-Para una fuente ideal constante, un resistor y un condensador inicialmente descargado, $V_C(t)=V_s(1-e^{-t/RC})$. Durante la descarga por el resistor, $V_C(t)=V_0e^{-t/RC}$. La constante de tiempo $\tau=RC$ se mide en segundos [3]. A una constante de tiempo se alcanza aproximadamente el 63,2 por ciento del cambio; a cinco, el 99,3 por ciento.
+Para una fuente ideal constante, un resistor y un condensador inicialmente descargado, $V_C(t)=V_s(1-e^{-t/RC})$. Durante la descarga por el resistor, $V_C(t)=V_0e^{-t/RC}$. La letra $e$ representa la base de la función exponencial (aproximadamente 2,718). El cociente $t/(RC)$ indica cuántas constantes de tiempo han pasado; al aumentar, la exponencial con signo negativo disminuye. La constante de tiempo $\tau=RC$ se mide en segundos [3]. A una constante de tiempo se alcanza aproximadamente el 63,2 por ciento del cambio; a cinco, el 99,3 por ciento.
 \begin{caja}{sun}{Predice}
 Con 10 k$\Omega$ y 100 $\mu$F, $\tau=1$ s. ¿Qué cambia si duplicas la capacitancia? El circuito RC por sí solo no genera oscilaciones sostenidas.
 \end{caja}
@@ -159,7 +159,7 @@ En un circuito RC, la corriente cambia mientras cambia la carga del condensador.
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-3}{Abre la etapa 3}. Con 10 kiloohms y 100 microfarads, la constante de tiempo es 1 s. Duplica C, observa la curva y compara la carga y la descarga. ¿Cómo podrías utilizar un cambio temporal para imaginar un ritmo? El modelo RC aislado no genera por sí solo un ritmo periódico.
 \end{caja}
 \capitulo{Cuando la electricidad se vuelve sonido}
-Una señal es una magnitud que varía y puede transportar información. Si se repite, su período $T$ es el tiempo de un ciclo y su frecuencia $f=1/T$ indica ciclos por segundo, medidos en hertz (Hz). Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un transductor convierte una forma de energía o señal en otra. Un parlante transforma energía eléctrica en movimiento y sonido; un micrófono convierte variaciones acústicas en una señal eléctrica. El laboratorio utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
+Una señal representa información mediante una magnitud que puede variar. Si se repite, su período $T$ es el tiempo de un ciclo y su frecuencia $f=1/T$ indica ciclos por segundo, medidos en hertz (Hz). Una señal de 440 Hz tiene período aproximado de 2,27 ms. La amplitud expresa la magnitud de una variación; no equivale directamente a sonoridad percibida. Las formas de onda y sus componentes espectrales influyen en el timbre. Un transductor convierte una forma de energía o señal en otra. Un parlante transforma energía eléctrica en movimiento y sonido; un micrófono convierte variaciones acústicas en una señal eléctrica. El laboratorio utiliza ondas matemáticas, no reproduce el circuito de ningún juguete.
 
 \subsection{Escuchar una señal y observarla}
 Para una senoide ideal, $x(t)=A\sin(2\pi ft+\phi)$, donde $A$ es amplitud, $f$ frecuencia y $\phi$ fase inicial. La fase indica la posición inicial dentro del ciclo, expresada aquí en radianes. Un armónico es una componente sinusoidal cuya frecuencia es un múltiplo entero de la fundamental. Por ejemplo, con 440 Hz, el tercer armónico tiene 1320 Hz. Una onda cuadrada simétrica ideal contiene armónicos impares cuya amplitud decrece proporcionalmente a $1/n$; en una triangular simétrica decrece como $1/n^2$. Estas series ideales no implican que un parlante real reproduzca infinitas frecuencias. La frecuencia fundamental contribuye a la altura tonal; el espectro y la evolución temporal contribuyen al timbre.
