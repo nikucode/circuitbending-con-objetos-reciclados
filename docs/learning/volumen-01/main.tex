@@ -45,6 +45,7 @@ Identifica las magnitudes conocidas y la incógnita. Escribe la relación físic
 \begin{caja}{mint}{Experimenta 01: corriente y potencia}
 \href{https://nikucode.github.io/circuitbending-con-objetos-reciclados/volumen-01/laboratorio.html#etapa-1}{Abre la etapa 1 del laboratorio}. Con 3 V, cambia de 1 k$\Omega$ a 2,2 k$\Omega$. Predice la corriente antes de mover el control. Abre el interruptor y explica por qué la corriente se anula. Pregunta creativa: ¿qué cambiaría si una resistencia pudiera variar con un gesto?
 \end{caja}
+\clearpage
 \capitulo{Aprender a leer circuitos}
 Un nodo reúne terminales unidos por conductores ideales. Una rama une dos nodos; una trayectoria cerrada forma un lazo. Los símbolos representan funciones, no posiciones físicas.
 \begin{center}
@@ -140,6 +141,7 @@ Descripción de la figura: el resistor axial tiene cuatro franjas, en orden marr
 En un resistor de cuatro bandas, marrón, negro, rojo y dorado representan 10 multiplicado por $10^2$ ohms, con tolerancia nominal del 5 por ciento. La tolerancia no es una medición de la pieza concreta. En una resistencia de cinco bandas la interpretación cambia. En los condensadores cerámicos con código de tres cifras, 104 equivale a 100 nF o 0,1 $\mu$F; no todos los fabricantes emplean la misma convención.
 \subsection{Potenciómetro: una resistencia con cursor}
 Un potenciómetro tiene dos extremos de una pista resistiva y un cursor móvil. Entre extremos se mide aproximadamente su resistencia nominal; entre cursor y un extremo, un valor que depende de su posición. En un divisor de voltaje, conecta los extremos a los potenciales de referencia y toma la salida en el cursor. No confundas el ajuste mecánico con una respuesta necesariamente lineal. Nunca sustituyas una resistencia de protección por un potenciómetro que pueda ajustarse a cero sin otra limitación.
+\clearpage
 \subsection{LED: de la corriente a la luz}
 El LED emite luz al polarizarse directamente. En un modelo aproximado, con fuente de 3 V, caída directa supuesta de 2 V y resistencia de 1 k$\Omega$, se obtiene $I=(3-2)/1000=1$ mA. La caída real depende de corriente, temperatura y dispositivo; el LED podría verse muy tenue. Identifica ánodo y cátodo mediante la documentación y no solamente por el largo de las patas.
 \subsection{Transistores y actuadores}
@@ -153,6 +155,7 @@ Para una fuente ideal constante, un resistor y un condensador inicialmente desca
 \begin{caja}{sun}{Predice}
 Con 10 k$\Omega$ y 100 $\mu$F, $\tau=1$ s. ¿Qué cambia si duplicas la capacitancia? El circuito RC por sí solo no genera oscilaciones sostenidas.
 \end{caja}
+\clearpage
 \subsection{Del cambio al ritmo}
 En un circuito RC, la corriente cambia mientras cambia la carga del condensador. Para repetir el proceso se necesita un mecanismo adicional, por ejemplo una conmutación que alterne carga y descarga al alcanzar ciertos umbrales. Con alimentación y realimentación apropiadas, un oscilador puede repetir ciclos sin intervención manual. Esto no identifica el mecanismo del piano Tucán.
 \begin{caja}{mint}{Experimenta 03: el tiempo}
@@ -185,6 +188,7 @@ Un circuito puede generar señales mediante osciladores, temporizadores o proces
 \end{caja}
 \capitulo{Observar, medir, intervenir}
 Registra alimentación nominal, estado físico, identificación de componentes y observaciones antes de plantear cambios. Mide voltaje en paralelo; mide resistencia o continuidad sin alimentación y considera caminos alternativos de la placa. Para corriente, el instrumento se inserta en serie con rango y terminal adecuados; nunca directamente entre polos de una pila.
+\clearpage
 \subsection{Diagnóstico sin adivinar}
 Si un dispositivo no responde, no concluyas inmediatamente que su circuito integrado está dañado. Retira las pilas, inspecciona visualmente contactos y cables, comprueba la tensión de las pilas por separado y documenta lo que puedas identificar. No energices una placa deteriorada ni intentes puentear conexiones desconocidas.
 \begin{caja}{peach}{Una bitácora mínima}
@@ -222,9 +226,11 @@ Abre el archivo local \texttt{laboratorio.html} en un navegador con JavaScript. 
 1. $R_{\rm eq}=500\,\Omega$ e $I_s=6$ mA. 2. La rama inferior equivalente vale 500 $\Omega$, por tanto la salida ideal es $3(500)/(1000+500)=1$ V. 3. $\tau=10^4\,\Omega\times10^{-7}$ F = 1 ms; no permite identificar la función real del condensador del juguete. 4. No: el contenido armónico y la evolución temporal pueden diferir.
 \end{caja}
 \clearpage
+\phantomsection
 \section*{Glosario breve}
 \addcontentsline{toc}{section}{Glosario breve}
 \textbf{Nodo:} conjunto de puntos eléctricamente unidos. \textbf{Polaridad:} relación de potencial entre terminales. \textbf{Carga externa:} circuito conectado a una salida que puede modificarla. \textbf{Constante de tiempo:} escala característica de una respuesta exponencial RC. \textbf{Frecuencia:} ciclos por segundo. \textbf{Armónico:} componente a un múltiplo entero de la frecuencia fundamental. \textbf{Transductor:} elemento que convierte energía o señales entre dominios físicos. \textbf{Hipótesis:} explicación provisional que debe contrastarse con evidencia.
+\phantomsection
 \section*{Referencias}
 \addcontentsline{toc}{section}{Referencias}
 [1] OpenStax, University Physics 2, Ohm's Law. \url{https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law}
